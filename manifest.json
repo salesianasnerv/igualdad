@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Igualdad y Coeducación · Salesianas Nervión",
+  "short_name": "Igualdad",
+  "description": "Plan de igualdad y recursos de coeducación por etapas para el profesorado (Escuelas Salesianas María Auxiliadora, Nervión).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#ee712a",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
