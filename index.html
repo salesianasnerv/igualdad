@@ -120,6 +120,7 @@
   .etq.primaria { background: rgba(238,113,42,.15); color: var(--naranja-oscuro); }
   .etq.eso { background: rgba(0,154,187,.14); color: var(--azul-oscuro); }
   .etq.bach { background: rgba(122,79,163,.14); color: var(--morado); }
+  .etq.ccff { background: rgba(0,119,145,.13); color: #005f74; }
   .etq.todas { background: rgba(100,116,139,.15); color: var(--text-muted); }
   .rec-link { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; }
   .rec-link:hover { text-decoration: underline; }
@@ -211,7 +212,7 @@ const PLAN_IGUALDAD = {
 /* ==========================================================
    RECURSOS
    Para añadir uno, copia un bloque { ... } y cambia los datos.
-   - etapas: una o varias de "infantil", "primaria", "eso", "bach", "todas"
+   - etapas: una o varias de "infantil", "primaria", "eso", "bach", "ccff", "todas"
    - etiqueta: (opcional) texto de la etapa tal como se ve, p. ej. "4.º de ESO"
    - grupo: "etapas" (recursos por etapa) o "generales" (guías para varios cursos)
    ========================================================== */
@@ -272,7 +273,7 @@ const RECURSOS = [
     url: "https://educarenigualdad.org/documento/guia-didactica-para-la-coeducacion-y-la-prevencion-de-la-violencia-de-genero-en-educacion-primaria-y-e-s-o/" },
 ];
 
-const NOMBRES = { infantil: "Infantil", primaria: "Primaria", eso: "ESO", bach: "Bachillerato", todas: "Todos los cursos" };
+const NOMBRES = { infantil: "Infantil", primaria: "Primaria", eso: "ESO", bach: "Bachillerato", ccff: "CCFF", todas: "Todos los cursos" };
 const GRUPOS = { etapas: "Por etapas", generales: "Guías y recursos para varios cursos" };
 const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 
@@ -291,7 +292,7 @@ const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M2
 // Filtro y tabla
 let filtro = 'todos';
 const filtros = document.getElementById('filtros');
-[['todos', 'Todas las etapas'], ['infantil', 'Infantil'], ['primaria', 'Primaria'], ['eso', 'ESO'], ['bach', 'Bachillerato']].forEach(([id, txt]) => {
+[['todos', 'Todas las etapas'], ['infantil', 'Infantil'], ['primaria', 'Primaria'], ['eso', 'ESO'], ['bach', 'Bachillerato'], ['ccff', 'CCFF']].forEach(([id, txt]) => {
   const b = document.createElement('button');
   b.type = 'button'; b.textContent = txt; b.dataset.id = id;
   b.setAttribute('aria-pressed', id === filtro);
