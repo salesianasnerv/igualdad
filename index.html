@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Igualdad y Coeducación | Salesianas Nervión</title>
+<meta name="description" content="Plan de igualdad y recursos de coeducación por etapas para el profesorado de Salesianas Nervión.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#009abb">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #009abb; --azul-oscuro: #007791;
+    --verde: #b4be00; --verde-oscuro: #6f7700;
+    --naranja: #ee712a; --naranja-oscuro: #b84c0e;
+    --morado: #7a4fa3;
+    --bg: #F8FAFC; --card: #FFFFFF; --text: #1E293B; --text-muted: #5b6b7f; --border: #E2E8F0;
+    --radius: 14px;
+    --shadow: 0 10px 25px -5px rgba(0,154,187,.08), 0 8px 10px -6px rgba(0,0,0,.03);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#0F1720; --card:#17212C; --text:#E7ECF2; --text-muted:#93A2B3; --border:#263340; --verde-oscuro:#c9d33a; --naranja-oscuro:#f4925a; --morado:#b48ee0; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Fira Sans', system-ui, sans-serif; line-height: 1.55; }
+  a { color: var(--azul-oscuro); }
+  @media (prefers-color-scheme: dark) { a { color: #4cc3dc; } }
+
+  /* Cabecera común: logo + franja + presentación */
+  header.solo-logo { display: flex; justify-content: center; padding: 12px 16px; background: var(--card); }
+  header.solo-logo .logo { height: 64px; }
+  .franja { display: flex; align-items: center; gap: 10px; padding: 8px 16px; background: var(--azul); color: #fff; }
+  .franja .quien { font-size: 13px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+  .presenta { padding: 22px max(1.25rem, calc((100% - 1080px) / 2 + 1.25rem)); border-bottom: 2px solid rgba(0,154,187,.45); }
+  .cartel { display: inline-flex; align-items: center; gap: .45rem; background: rgba(0,154,187,.12); color: var(--azul-oscuro); font-weight: 700; font-size: .78rem;
+    letter-spacing: .06em; text-transform: uppercase; padding: .3rem .8rem; border-radius: 999px; margin-bottom: 12px; }
+  .cartel a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: .3rem; }
+  .cartel a:hover { text-decoration: underline; }
+  .cartel svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .cartel .sep { opacity: .6; }
+  .presenta-cab { display: flex; align-items: center; gap: 16px; }
+  .presenta-ico { flex: none; width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; background: rgba(0,154,187,.12); color: var(--azul); }
+  .presenta-ico svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .presenta h1 { margin: 0 0 4px; font-size: 1.6rem; line-height: 1.2; color: var(--azul); }
+  .presenta p { margin: 0; color: var(--text-muted); max-width: 70ch; }
+  .saltos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .saltos a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); font-weight: 600; font-size: .9rem; text-decoration: none; }
+  .saltos a:hover { border-color: var(--azul); color: var(--azul); }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 1.8rem 1.25rem 3rem; }
+  section.bloque { margin-bottom: 2.4rem; scroll-margin-top: 1rem; }
+  h2.tit { font-size: 1.3rem; color: var(--azul); margin: 0 0 .3rem; display: flex; align-items: center; gap: 10px; }
+  h2.tit .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--azul); color: #fff; font-size: .95rem; }
+  .intro { color: var(--text-muted); margin: 0 0 1rem; }
+
+  /* Plan de igualdad */
+  .plan { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-left: 6px solid var(--morado);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px 20px; }
+  .plan-ico { font-size: 2.2rem; line-height: 1; }
+  .plan-txt { flex: 1; min-width: 220px; }
+  .plan-txt strong { font-size: 1.1rem; display: block; }
+  .plan-txt span { color: var(--text-muted); font-size: .93rem; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--azul); color: #fff !important;
+    font-weight: 700; text-decoration: none; font-size: .95rem; border: 0; }
+  .btn:hover { background: var(--azul-oscuro); }
+  .btn.pendiente { background: transparent; color: var(--text-muted) !important; border: 1px dashed var(--text-muted); cursor: default; font-weight: 600; }
+
+  /* Filtro por etapa */
+  .filtros { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .filtros button { font: inherit; font-size: .88rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--border); background: var(--card); color: var(--text); }
+  .filtros button[aria-pressed="true"] { background: var(--azul); border-color: var(--azul); color: #fff; }
+
+  /* Tabla de recursos (como la del documento) */
+  table.recursos { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); }
+  table.recursos th { text-align: left; background: var(--azul); color: #fff; font-weight: 600; font-size: .9rem; padding: 10px 14px; }
+  table.recursos td { padding: 14px; vertical-align: top; border-top: 1px solid var(--border); font-size: .95rem; }
+  table.recursos tr.grupo td { background: rgba(0,154,187,.07); color: var(--azul-oscuro); font-weight: 700; font-size: .82rem; letter-spacing: .05em; text-transform: uppercase; padding: 8px 14px; }
+  td.etapa { width: 150px; }
+  td.recurso { width: 34%; }
+  .etq { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin: 0 4px 4px 0; white-space: nowrap; }
+  .etq.infantil { background: rgba(180,190,0,.2); color: var(--verde-oscuro); }
+  .etq.primaria { background: rgba(238,113,42,.15); color: var(--naranja-oscuro); }
+  .etq.eso { background: rgba(0,154,187,.14); color: var(--azul-oscuro); }
+  .etq.bach { background: rgba(122,79,163,.14); color: var(--morado); }
+  .etq.todas { background: rgba(100,116,139,.15); color: var(--text-muted); }
+  .rec-link { font-weight: 600; text-decoration: none; display: inline-flex; gap: 6px; }
+  .rec-link:hover { text-decoration: underline; }
+  .rec-link svg { width: 15px; height: 15px; flex: none; margin-top: 4px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .fuente { display: block; color: var(--text-muted); font-size: .82rem; margin-top: 2px; }
+  .nota { display: block; color: var(--text-muted); font-size: .82rem; margin-top: 6px; font-style: italic; }
+  .vacio { text-align: center; color: var(--text-muted); padding: 24px; }
+
+  footer { text-align: center; color: var(--text-muted); font-size: .85rem; margin-top: 2.5rem; }
+
+  /* Móvil: cada fila de la tabla pasa a ser una tarjeta */
+  @media (max-width: 680px) {
+    header.solo-logo .logo { height: 54px; }
+    .presenta h1 { font-size: 1.3rem; } .presenta-ico { width: 46px; height: 46px; }
+    .wrap { padding: 1.4rem max(1rem, env(safe-area-inset-left)) 2rem; }
+    table.recursos, table.recursos tbody, table.recursos tr, table.recursos td { display: block; width: auto; }
+    table.recursos { background: transparent; border: 0; box-shadow: none; }
+    table.recursos thead { display: none; }
+    table.recursos tr:not(.grupo) { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 12px; overflow: hidden; }
+    table.recursos tr.grupo td { background: none; border: 0; padding: 14px 2px 6px; }
+    table.recursos td { border: 0; padding: 4px 16px; }
+    td.etapa { padding-top: 14px !important; }
+    td.recurso { padding-bottom: 14px !important; padding-top: 10px !important; }
+    td.que::before { content: "Qué puedes trabajar en clase"; display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+    td.recurso .rec-link { display: flex; padding: 10px 12px; border-radius: 10px; background: rgba(0,154,187,.08); }
+  }
+</style>
+<!-- Barra «Volver al portal»: solo sale si se llega desde el portal del profesorado -->
+<script src="https://claustro-utilidades.vercel.app/barra.js" data-titulo="Igualdad y Coeducación" defer></script>
+</head>
+<body>
+
+<header class="solo-logo"><img class="logo" src="logo.svg" alt="Salesianas Nervión"></header>
+<div class="franja"><span class="quien" id="curso">Curso 2026-2027</span></div>
+
+<section class="presenta">
+  <div class="cartel" role="navigation" aria-label="Estás en"><a href="https://claustro-utilidades.vercel.app/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>Utilidades</a><span class="sep" aria-hidden="true">|</span><span>Igualdad y Coeducación</span></div>
+  <div class="presenta-cab">
+    <span class="presenta-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></span>
+    <div>
+      <h1>Igualdad y Coeducación</h1>
+      <p>El Plan de igualdad del colegio y recursos para trabajar la coeducación en clase y en tutoría, ordenados por etapas.</p>
+    </div>
+  </div>
+  <nav class="saltos" aria-label="Apartados">
+    <a href="#plan">📘 Plan de igualdad</a>
+    <a href="#recursos">🧩 Recursos</a>
+  </nav>
+</section>
+
+<div class="wrap">
+
+  <section class="bloque" id="plan">
+    <h2 class="tit"><span class="num">1</span>Plan de igualdad</h2>
+    <p class="intro">Documento del colegio con los objetivos y las actuaciones de igualdad y coeducación de este curso.</p>
+    <div class="plan">
+      <div class="plan-ico" aria-hidden="true">📘</div>
+      <div class="plan-txt"><strong>Plan de igualdad</strong><span id="plan-estado"></span></div>
+      <span id="plan-boton"></span>
+    </div>
+  </section>
+
+  <section class="bloque" id="recursos">
+    <h2 class="tit"><span class="num">2</span>Recursos</h2>
+    <p class="intro">Recursos de coeducación e igualdad para distintas etapas. Todos se abren en una pestaña nueva.</p>
+    <div class="filtros" role="group" aria-label="Filtrar por etapa" id="filtros"></div>
+    <table class="recursos">
+      <thead><tr><th>Etapa</th><th>Qué puedes trabajar en clase</th><th>Recurso</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table>
+  </section>
+
+  <footer>Escuelas Salesianas María Auxiliadora · Nervión (Sevilla)</footer>
+</div>
+
+<script>
+/* ==========================================================
+   PLAN DE IGUALDAD
+   Cuando llegue el enlace, pégalo entre las comillas de «url».
+   Mientras esté vacío, la web muestra «Enlace pendiente».
+   ========================================================== */
+const PLAN_IGUALDAD = {
+  url: "",            // ← AQUÍ el enlace del Plan de igualdad (https://...)
+};
+
+/* ==========================================================
+   RECURSOS
+   Para añadir uno, copia un bloque { ... } y cambia los datos.
+   - etapas: una o varias de "infantil", "primaria", "eso", "bach", "todas"
+   - etiqueta: (opcional) texto de la etapa tal como se ve, p. ej. "4.º de ESO"
+   - grupo: "etapas" (recursos por etapa) o "generales" (guías para varios cursos)
+   ========================================================== */
+const RECURSOS = [
+  { grupo: "etapas", etapas: ["infantil"],
+    que: "Tres capítulos de dibujos animados con guía didáctica para trabajar los juguetes sin estereotipos, el reparto de tareas en casa y la expresión de emociones. Puedes proyectar un solo capítulo y continuar con una de las actividades de la guía.",
+    titulo: "Creciendo en igualdad con Pompa y Pompo · Instituto Andaluz de la Mujer", fuente: "Junta de Andalucía",
+    url: "https://www.juntadeandalucia.es/organismos/iam/areas/igualdad/coeducacion/recursos/recursos-profesorado/paginas/pompa-pompo.html" },
+  { grupo: "etapas", etapas: ["infantil"],
+    que: "Cuentos coeducativos con una guía de actividades. <i>Jugando en igualdad</i> puede servir para abrir una conversación en asamblea sobre quién puede jugar a qué y cómo se eligen los juegos en clase.",
+    titulo: "Colección de cuentos Creciendo en Igualdad · Instituto Andaluz de la Mujer", fuente: "Junta de Andalucía",
+    url: "https://www.juntadeandalucia.es/organismos/iam/areas/igualdad/coeducacion/recursos/recursos-profesorado/paginas/cuentos-igualdad.html" },
+  { grupo: "etapas", etapas: ["primaria"], etiqueta: "Primaria, de 1.º a 6.º",
+    que: "Unidades organizadas por ciclos, con cuentos y juegos. En el primer ciclo se trabajan, entre otros temas, los sentimientos, la autonomía y la convivencia. Es una opción para dar continuidad a la coeducación durante el curso.",
+    titulo: "Programa Nahiko! · Emakunde", fuente: "euskadi.eus",
+    url: "https://www.euskadi.eus/gobierno-vasco/-/informacion/unidades-didacticas/" },
+  { grupo: "etapas", etapas: ["primaria"],
+    que: "<i>Quiero ser artista</i> propone identificar qué mujeres artistas conoce el alumnado, interpretar obras y crear una propia. Encaja en Educación Artística y puede dar lugar a una exposición de aula.",
+    titulo: "Situaciones de aprendizaje de Primaria · Red Intercambia e INTEF", fuente: "educacionfpydeportes.gob.es",
+    url: "https://www.educacionfpydeportes.gob.es/ca/mc/intercambia/recursos-coeducativos/administraciones-educativas.html" },
+  { grupo: "etapas", etapas: ["eso"],
+    que: "Secuencia con actividades y anexos para el aula. Incluye un semáforo para analizar conductas, un debate y una propuesta para crear vídeos de prevención. Para una tutoría puntual, iría directamente a la <b>actividad 3</b>, la del semáforo.",
+    titulo: "Feminismo es igualdad · INTEF", fuente: "descargas.intef.es",
+    url: "https://descargas.intef.es/recursos_educativos/ODES_SGOA/ESO/Educacion_Valores/4D_2_FEMINISMO_ES_IGUALDAD/index.html" },
+  { grupo: "etapas", etapas: ["eso"], etiqueta: "4.º de ESO",
+    que: "Situación de aprendizaje para investigar las aportaciones de mujeres científicas y reflexionar sobre su escasa presencia en el relato histórico de la ciencia. Encaja en el proyecto de <b>Mujer en la ciencia</b> que estáis trabajando.",
+    titulo: "Ciencia con nombre propio · INTEF", fuente: "descargas.intef.es",
+    url: "https://descargas.intef.es/recursos_educativos/RED_ES/03_Eso/4/S_4_017_2025_0644/metodologa.html" },
+  { grupo: "etapas", etapas: ["eso", "bach"],
+    que: "Vídeos con situaciones cercanas a adolescentes y jóvenes sobre control en la pareja, violencia sexual y sexting. En tutoría, puedes detener un vídeo antes del desenlace y pedir al grupo que identifique qué está ocurriendo y cómo podría intervenir alguien del entorno.",
+    titulo: "Y tú... ¿qué harías? · Instituto Andaluz de la Mujer", fuente: "juntadeandalucia.es",
+    url: "https://www.juntadeandalucia.es/institutodelamujer/index.php/areas-tematicas-coeducacion/curso-2023-2024-nuevos-recursos-para-la-coeducacion-del-instituto-andaluz-de-la-mujer/campana-contra-la-violencia-de-genero-en-la-juventud-y-tu-que-harias" },
+  { grupo: "etapas", etapas: ["eso", "bach"],
+    que: "Guía descargable para detectar sesgos sexistas en titulares, refranes y otros usos cotidianos del lenguaje. Puedes llevar a clase titulares reales y pedir al alumnado que explique el sesgo y proponga una reescritura.",
+    titulo: "¿Piensas como hablas? · Instituto Andaluz de la Mujer", fuente: "Junta de Andalucía",
+    url: "https://www.juntadeandalucia.es/organismos/iam/areas/igualdad/coeducacion/recursos/recursos-transversales/paginas/guia-uso-lenguaje.html" },
+  { grupo: "etapas", etapas: ["bach"],
+    que: "Investigación sobre mujeres pioneras y poco reconocidas de la historia de España en ámbitos como la política, la ciencia, las artes o el deporte. La propuesta culmina con un acto de reconocimiento público preparado por el alumnado.",
+    titulo: "Olvidadas y pioneras · INTEF", fuente: "descargas.intef.es",
+    url: "https://descargas.intef.es/recursos_educativos/ODES_SGOA/Bachillerato/GeH/4S_SA_OLVIDADAS_Y_PIONERAS/datos_identificativos.html" },
+
+  { grupo: "generales", etapas: ["todas"], etiqueta: "Todos los cursos",
+    que: "Guías clasificadas por temáticas, con contenidos conceptuales y también actividades y dinámicas lúdicas para trabajar la educación en igualdad.",
+    titulo: "Guías y manuales · coeducacion.es", fuente: "coeducacion.es",
+    url: "https://coeducacion.es/recursos-coeducativos/guias-y-manuales/" },
+  { grupo: "generales", etapas: ["todas"], etiqueta: "Todos los cursos",
+    que: "Cuatro Recursos Educativos Abiertos y una infografía para educar en igualdad.",
+    titulo: "Recursos Educativos Abiertos · INTEF (CEDEC)", fuente: "cedec.intef.es",
+    url: "https://cedec.intef.es/cuatro-recursos-educativos-abiertos-para-educar-en-la-igualdad/" },
+  { grupo: "generales", etapas: ["todas"], etiqueta: "Todos los cursos",
+    que: "Distintos recursos de la Junta de Extremadura en el campo de la igualdad y la coeducación para distintas edades y niveles educativos.",
+    titulo: "Recursos y materiales · Junta de Extremadura", fuente: "plandeigualdad.educarex.es",
+    nota: "Para abrir cada recurso, pulsa en «Ubicación», en la parte derecha.",
+    url: "https://plandeigualdad.educarex.es/recursos-y-materiales" },
+  { grupo: "generales", etapas: ["primaria", "eso"], etiqueta: "Primaria y ESO",
+    que: "Guía didáctica para la coeducación y la prevención de la violencia de género en Educación Primaria y ESO.",
+    titulo: "Guía didáctica · Educar en Igualdad", fuente: "educarenigualdad.org",
+    url: "https://educarenigualdad.org/documento/guia-didactica-para-la-coeducacion-y-la-prevencion-de-la-violencia-de-genero-en-educacion-primaria-y-e-s-o/" },
+];
+
+const NOMBRES = { infantil: "Infantil", primaria: "Primaria", eso: "ESO", bach: "Bachillerato", todas: "Todos los cursos" };
+const GRUPOS = { etapas: "Por etapas", generales: "Guías y recursos para varios cursos" };
+const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+// Plan de igualdad
+(function () {
+  const estado = document.getElementById('plan-estado'), boton = document.getElementById('plan-boton');
+  if (PLAN_IGUALDAD.url) {
+    estado.textContent = 'Se abre en una pestaña nueva.';
+    boton.innerHTML = `<a class="btn" href="${PLAN_IGUALDAD.url}" target="_blank" rel="noopener">Abrir el Plan ${FLECHA.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"')}</a>`;
+  } else {
+    estado.textContent = 'Estará disponible aquí muy pronto.';
+    boton.innerHTML = '<span class="btn pendiente">Enlace pendiente</span>';
+  }
+})();
+
+// Filtro y tabla
+let filtro = 'todos';
+const filtros = document.getElementById('filtros');
+[['todos', 'Todas las etapas'], ['infantil', 'Infantil'], ['primaria', 'Primaria'], ['eso', 'ESO'], ['bach', 'Bachillerato']].forEach(([id, txt]) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = txt; b.dataset.id = id;
+  b.setAttribute('aria-pressed', id === filtro);
+  b.onclick = () => { filtro = id; filtros.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.id === id)); pintar(); };
+  filtros.appendChild(b);
+});
+
+function etiquetas(r) {
+  if (r.etiqueta) return `<span class="etq ${r.etapas[0]}">${r.etiqueta}</span>`;
+  return r.etapas.map(e => `<span class="etq ${e}">${NOMBRES[e]}</span>`).join('');
+}
+function pintar() {
+  const tb = document.getElementById('tabla'); let html = '';
+  Object.keys(GRUPOS).forEach(g => {
+    const lista = RECURSOS.filter(r => r.grupo === g && (filtro === 'todos' || r.etapas.includes(filtro) || r.etapas.includes('todas')));
+    if (!lista.length) return;
+    html += `<tr class="grupo"><td colspan="3">${GRUPOS[g]}</td></tr>`;
+    lista.forEach(r => {
+      html += `<tr>
+        <td class="etapa">${etiquetas(r)}</td>
+        <td class="que">${r.que}</td>
+        <td class="recurso"><a class="rec-link" href="${r.url}" target="_blank" rel="noopener">${FLECHA}<span>${r.titulo}<span class="fuente">${r.fuente}</span></span></a>${r.nota ? `<span class="nota">${r.nota}</span>` : ''}</td>
+      </tr>`;
+    });
+  });
+  tb.innerHTML = html || '<tr><td colspan="3" class="vacio">No hay recursos para esta etapa todavía.</td></tr>';
+}
+pintar();
+
+// Curso escolar en la franja (cambia solo cada 1 de septiembre)
+const y = new Date().getFullYear() - (new Date().getMonth() < 8 ? 1 : 0);
+document.getElementById('curso').textContent = 'Curso ' + y + '-' + (y + 1);
+</script>
+</body>
+</html>
