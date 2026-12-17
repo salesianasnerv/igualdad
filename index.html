@@ -206,7 +206,8 @@
    Mientras esté vacío, la web muestra «Enlace pendiente».
    ========================================================== */
 const PLAN_IGUALDAD = {
-  url: "",            // ← AQUÍ el enlace del Plan de igualdad (https://...)
+  url: "https://salesianas.sharepoint.com/:f:/r/sites/E-NER/Claustro/Documentos%20compartidos/Forms/AllItems.aspx?id=%2Fsites%2FE%2DNER%2FClaustro%2FDocumentos%20compartidos%2F03%20%2D%20Equipos%20de%20trabajo%20y%20unipersonales%2FIgualdad%20%2D%20Coeducaci%C3%B3n%2FPLAN%20DE%20IGUALDAD&p=true&share=cgo5X0kdGoAbRrudt%2D47trayEgUCq4CT%2DQb6iHp9ge%5FGXPMzjA",
+  // ↑ AQUÍ el enlace del Plan de igualdad (https://...)
 };
 
 /* ==========================================================
@@ -281,7 +282,7 @@ const FLECHA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M2
 (function () {
   const estado = document.getElementById('plan-estado'), boton = document.getElementById('plan-boton');
   if (PLAN_IGUALDAD.url) {
-    estado.textContent = 'Se abre en una pestaña nueva.';
+    estado.textContent = 'Carpeta del Plan en SharePoint (con la cuenta del colegio). Se abre en una pestaña nueva.';
     boton.innerHTML = `<a class="btn" href="${PLAN_IGUALDAD.url}" target="_blank" rel="noopener">Abrir el Plan ${FLECHA.replace('<svg', '<svg width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2"')}</a>`;
   } else {
     estado.textContent = 'Estará disponible aquí muy pronto.';
